@@ -1,6 +1,9 @@
 [
   {
+    "number": "001",
     "date": "2026-12-30",
+    "archetype": "specimen-ledger",
+    "accent": "#111110",
     "title": "From Goat to Despite",
     "creator": "Jasmine Nackash",
     "publisher": "The Pudding",
@@ -8,7 +11,7 @@
     "url": "https://pudding.cool/2026/07/essential-words",
     "format": "Visual Essay",
     "timeEstimate": "12 min",
-    "summary": "Jasmine Nackash compares two foundational English-learner vocabulary lists written seventy years apart: the 1953 General Service List and the 2023 New General Service List. Animated semantic bands, concentric scope diagrams, and concreteness curves trace how physical words—flour, goat, moonlight, soap, harvest—quietly fell away as abstract systems words like mortgage, regulation, and hypothesis moved in. Even adverbs nearly doubled to qualify an increasingly uncertain world. It is a patient, quietly startling portrait of how daily life shifted away from what we hold in our hands.",
+    "summary": "Seventy years separate two lists of the words a newcomer needs to live in English. In 1953, the essentials were tactile and neighborly: goat, clay, flour, mercy, fellowship. By 2023, the lexicon had quietly traded the kitchen table for the waiting room and the balance sheet—making room for mortgage, clinical, regulation, and despite. A language learner does not just memorize vocabulary; they inherit the world the dictionary expects them to survive. What falls off the list is what we no longer trust ourselves to touch.",
     "file": "./editions/2026-12-30-from-goat-to-despite.html"
   }
 ]
