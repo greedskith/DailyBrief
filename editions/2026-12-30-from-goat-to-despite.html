@@ -8,18 +8,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Still / Folio" />
   <title>No. 001 — From Goat to Despite · Still / Folio</title>
-  <meta name="description" content="Seventy years separate two lists of the words a newcomer needs to live in English—from goat, clay, and mercy to mortgage, clinical, and despite." />
+  <meta name="description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Still / Folio" />
   <meta property="og:title" content="No. 001 — From Goat to Despite" />
-  <meta property="og:description" content="Seventy years separate two lists of the words a newcomer needs to live in English—from goat, clay, and mercy to mortgage, clinical, and despite." />
-  <meta property="og:url" content="https://greedskith.github.io/DailyBrief/editions/2026-12-30-from-goat-to-despite.html" />
+  <meta property="og:description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
+  <meta property="og:url" content="https://greedskith.github.io/DailyBrief/" />
   <meta property="og:image" content="https://greedskith.github.io/DailyBrief/assets/og-001.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="No. 001 — From Goat to Despite" />
-  <meta name="twitter:description" content="Seventy years separate two lists of the words a newcomer needs to live in English—from goat, clay, and mercy to mortgage, clinical, and despite." />
+  <meta name="twitter:description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
   <meta name="twitter:image" content="https://greedskith.github.io/DailyBrief/assets/og-001.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -39,716 +39,280 @@
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-      --max: 920px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      border-radius: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    html {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       background: var(--paper);
       color: var(--ink);
       font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* Sticky 46px solid white top bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      min-height: calc(46px + env(safe-area-inset-top));
-      padding-top: env(safe-area-inset-top);
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
+      z-index: 20;
       background: var(--paper);
       border-bottom: 1px solid var(--hairline);
+      padding: env(safe-area-inset-top) 20px 0;
+    }
+
+    .topbar__inner {
+      height: 46px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .topbar__archive {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
+    .topbar__link {
       font-family: var(--sans);
       font-size: 10.5px;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ink);
-      transition: opacity 0.15s ease;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
     }
 
-    .topbar__archive:hover {
-      opacity: 0.5;
-    }
+    .topbar__link:hover { opacity: 0.55; }
 
     .wordmark {
       font-family: var(--serif);
       font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1;
-      white-space: nowrap;
     }
 
-    /* Main broadsheet container */
     .folio {
-      max-width: var(--max);
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 36px max(20px, env(safe-area-inset-left)) 56px max(20px, env(safe-area-inset-right));
-    }
-
-    /* Structured Specimen Ledger Header */
-    .ledger-header {
-      border-top: 1px solid var(--ink);
-      padding-top: 12px;
-      margin-bottom: 40px;
-    }
-
-    .ledger-meta {
+      padding: 36px 22px 40px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px 16px;
-      margin-bottom: 24px;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .folio__meta {
+      margin: 0 0 18px;
       font-family: var(--mono);
       font-size: 10.5px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--graphite);
     }
 
-    .ledger-meta__archetype {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      color: var(--graphite);
-    }
-
-    .edition-title {
-      margin: 0 0 20px;
+    .folio__title {
+      margin: 0 0 12px;
       font-family: var(--serif);
-      font-size: clamp(38px, 9.2vw, 72px);
+      font-size: clamp(38px, 10vw, 64px);
       font-weight: 400;
-      line-height: 1.01;
+      line-height: 1.02;
       letter-spacing: -0.03em;
-      color: var(--ink);
     }
 
-    .ledger-byline {
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--hairline);
-      padding: 11px 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 4px 16px;
+    .folio__byline {
+      margin: 0 0 38px;
       font-family: var(--sans);
       font-size: 13px;
       letter-spacing: 0.01em;
-      color: var(--ink);
-    }
-
-    .ledger-byline__note {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
       color: var(--graphite);
     }
 
-    /* Interactive Centerpiece: Paired Vocabulary Ledger */
-    .specimen-section {
-      margin-bottom: 48px;
-    }
-
-    .specimen-topbar {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .specimen-caption {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0;
-    }
-
-    .specimen-subcaption {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--graphite);
-      margin: 4px 0 0;
-    }
-
-    .ledger-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
-      border-top: 1px solid var(--hairline);
-      border-left: 1px solid var(--hairline);
-    }
-
-    .filter-btn {
-      appearance: none;
-      background: var(--paper);
-      color: var(--graphite);
-      border: 0;
-      border-right: 1px solid var(--hairline);
+    /* One calm typographic specimen — zero table */
+    .specimen {
+      border-top: 1px solid var(--ink);
       border-bottom: 1px solid var(--hairline);
-      padding: 9px 13px;
-      min-height: 36px;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .filter-btn:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: -2px;
-    }
-
-    .ledger-colhead {
-      display: none;
-    }
-
-    .ledger-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .ledger-row {
-      border-bottom: 1px solid var(--hairline);
-      padding: 16px 0;
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: 4px 12px;
-      align-items: baseline;
-    }
-
-    .ledger-row[hidden] {
-      display: none;
-    }
-
-    .ledger-idx {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      color: var(--graphite);
-      padding-top: 4px;
-    }
-
-    .ledger-pair {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-      margin: 0;
-    }
-
-    .word-old {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 22px;
-      line-height: 1.2;
-      color: var(--graphite);
-    }
-
-    .word-arrow {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--graphite);
-    }
-
-    .word-new {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    .ledger-cat {
-      margin-left: auto;
-      font-family: var(--sans);
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--graphite);
-    }
-
-    .ledger-gloss {
-      grid-column: 2;
-      margin: 4px 0 0;
-      font-family: var(--serif);
-      font-size: 15.5px;
-      line-height: 1.45;
-      color: var(--graphite);
-    }
-
-    /* Editorial Thesis */
-    .thesis {
-      max-width: 60ch;
-      padding-top: 4px;
-    }
-
-    .thesis__label {
-      display: block;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--graphite);
-      margin-bottom: 14px;
-    }
-
-    .thesis__text {
-      margin: 0 0 32px;
-      font-family: var(--serif);
-      font-size: clamp(19px, 4.6vw, 22px);
-      line-height: 1.62;
-      letter-spacing: -0.004em;
-      color: var(--ink);
-    }
-
-    .original-link {
-      display: inline-block;
-      padding: 4px 0 6px;
-      border-bottom: 1px solid var(--ink);
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      transition: opacity 0.15s ease;
-    }
-
-    .original-link:hover {
-      opacity: 0.55;
-    }
-
-    /* Minimal single-row Edition Navigation Rail */
-    .nav-rail {
-      border-top: 1px solid var(--hairline);
-      background: var(--paper);
-      padding-top: 14px;
-      padding-bottom: calc(16px + env(safe-area-inset-bottom));
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
-    }
-
-    .nav-rail__inner {
-      max-width: var(--max);
-      margin: 0 auto;
+      padding: 26px 0;
+      margin-bottom: 34px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      align-items: center;
+      align-items: baseline;
       gap: 12px;
+    }
+
+    .specimen__year {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--graphite);
+      margin-bottom: 8px;
+    }
+
+    .specimen__word {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(26px, 6.8vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .specimen__word--old {
+      font-style: italic;
+      color: var(--graphite);
+    }
+
+    .specimen__arrow {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--graphite);
+      align-self: end;
+      padding-bottom: 6px;
+    }
+
+    .specimen__right {
+      text-align: right;
+    }
+
+    .folio__brief {
+      margin: 0 0 34px;
+      font-family: var(--serif);
+      font-size: clamp(18.5px, 4.5vw, 21px);
+      line-height: 1.56;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .folio__action {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .folio__cta {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--ink);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .folio__cta:hover { opacity: 0.55; }
+
+    .folio__time {
       font-family: var(--mono);
       font-size: 10.5px;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--graphite);
+    }
+
+    .rail {
+      border-top: 1px solid var(--hairline);
+      padding: 0 20px env(safe-area-inset-bottom);
+      background: var(--paper);
+    }
+
+    .rail__inner {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .nav-rail__prev {
-      justify-self: start;
-    }
-
-    .nav-rail__archive {
-      justify-self: center;
-      color: var(--ink);
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .nav-rail__next {
-      justify-self: end;
-    }
-
-    .nav-rail__item {
-      min-height: 36px;
+    .rail__muted { color: #a7a49d; }
+    .rail__link {
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       color: var(--ink);
-      transition: opacity 0.15s ease;
     }
 
-    .nav-rail__item:hover {
-      opacity: 0.5;
-    }
-
-    .nav-rail__item--disabled {
-      color: var(--hairline);
-      pointer-events: none;
-      cursor: default;
-    }
-
-    @media (min-width: 720px) {
-      .topbar {
-        padding-left: 40px;
-        padding-right: 40px;
-      }
-
-      .folio {
-        padding: 56px 40px 80px;
-      }
-
-      .ledger-header {
-        margin-bottom: 52px;
-      }
-
-      .specimen-topbar {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end;
-      }
-
-      .ledger-colhead {
-        display: grid;
-        grid-template-columns: 44px 128px 28px 140px 1fr 84px;
-        gap: 12px;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--hairline);
-        font-family: var(--mono);
-        font-size: 9.5px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--graphite);
-      }
-
-      .ledger-colhead span:last-child {
-        text-align: right;
-      }
-
-      .ledger-row {
-        grid-template-columns: 44px 128px 28px 140px 1fr 84px;
-        gap: 12px;
-        padding: 15px 0;
-        align-items: baseline;
-      }
-
-      .ledger-idx {
-        padding-top: 0;
-      }
-
-      .ledger-pair {
-        display: contents;
-      }
-
-      .ledger-cat {
-        margin-left: 0;
-        text-align: right;
-        order: 6;
-      }
-
-      .ledger-gloss {
-        grid-column: auto;
-        margin: 0;
-        order: 5;
-      }
-
-      .word-old {
-        order: 2;
-      }
-
-      .word-arrow {
-        order: 3;
-      }
-
-      .word-new {
-        order: 4;
-      }
-
-      .thesis {
-        padding-top: 12px;
-      }
-
-      .nav-rail {
-        padding-left: 40px;
-        padding-right: 40px;
-      }
+    @media (min-width: 820px) {
+      .topbar, .rail { padding-left: 44px; padding-right: 44px; }
+      .folio { padding: 64px 24px 72px; }
     }
 
     @media print {
-      .topbar,
-      .ledger-controls,
-      .nav-rail {
-        display: none !important;
-      }
-
-      body,
-      html {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-
-      .folio {
-        max-width: 100%;
-        padding: 0;
-      }
-
-      .ledger-row[hidden] {
-        display: grid !important;
-      }
-
-      .original-link {
-        border-bottom: none;
-      }
-
-      .original-link::after {
+      .topbar, .rail { display: none; }
+      .folio { padding: 0; max-width: 100%; }
+      .folio__cta::after {
         content: " (" attr(href) ")";
         font-family: var(--mono);
         font-size: 10px;
-        font-weight: 400;
-        color: #000000;
-        word-break: break-all;
+        text-transform: none;
+        letter-spacing: 0;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="topbar__archive" href="../archive.html">Archive</a>
-    <a class="wordmark" href="../index.html">Still / Folio</a>
+    <div class="topbar__inner">
+      <a class="topbar__link" href="../archive.html">Archive</a>
+      <a class="wordmark" href="../index.html">Still / Folio</a>
+    </div>
   </header>
 
-  <main class="folio" data-edition-date="2026-12-30">
-    <header class="ledger-header">
-      <div class="ledger-meta">
-        <span>NO. 001 &middot; DEC 30, 2026 &middot; 12 MIN &middot; VISUAL ESSAY</span>
-        <span class="ledger-meta__archetype">Specimen Ledger</span>
-      </div>
-      <h1 class="edition-title">From Goat to Despite</h1>
-      <div class="ledger-byline">
-        <span>Jasmine Nackash &mdash; The Pudding, 2026</span>
-        <span class="ledger-byline__note">GSL 1953 &rarr; NGSL 2023</span>
-      </div>
-    </header>
+  <main class="folio">
+    <p class="folio__meta">No. 001 &middot; Dec 30, 2026</p>
+    <h1 class="folio__title">From Goat to Despite</h1>
+    <p class="folio__byline">Jasmine Nackash &mdash; The Pudding, 2026</p>
 
-    <section class="specimen-section" aria-label="Representative vocabulary shifts">
-      <div class="specimen-topbar">
-        <div>
-          <h2 class="specimen-caption">Representative Shifts: Dropped (1953) vs. Added (2023)</h2>
-          <p class="specimen-subcaption">8 illustrative pairs from the essay&rsquo;s two English-learner lists</p>
-        </div>
-        <div class="ledger-controls" role="group" aria-label="Filter vocabulary shifts by category">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="physical" aria-pressed="false">Physical</button>
-          <button type="button" class="filter-btn" data-filter="social" aria-pressed="false">Social</button>
-          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems</button>
-        </div>
+    <div class="specimen" aria-label="1953 to 2023 vocabulary shift">
+      <div>
+        <span class="specimen__year">1953</span>
+        <span class="specimen__word specimen__word--old">goat</span>
       </div>
-
-      <div class="ledger-colhead" aria-hidden="true">
-        <span>No.</span>
-        <span>Dropped 1953</span>
-        <span></span>
-        <span>Added 2023</span>
-        <span>Editorial Gloss</span>
-        <span>Class</span>
+      <span class="specimen__arrow" aria-hidden="true">&rarr;</span>
+      <div class="specimen__right">
+        <span class="specimen__year">2023</span>
+        <span class="specimen__word">despite</span>
       </div>
+    </div>
 
-      <ol class="ledger-list" id="ledger-list">
-        <li class="ledger-row" data-category="physical">
-          <span class="ledger-idx">01</span>
-          <div class="ledger-pair">
-            <span class="word-old">goat</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">mortgage</span>
-            <span class="ledger-cat">Physical</span>
-          </div>
-          <p class="ledger-gloss">A household animal gives way to a household debt.</p>
-        </li>
-        <li class="ledger-row" data-category="physical">
-          <span class="ledger-idx">02</span>
-          <div class="ledger-pair">
-            <span class="word-old">clay</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">corporation</span>
-            <span class="ledger-cat">Physical</span>
-          </div>
-          <p class="ledger-gloss">Raw material shaped by hand yields to an abstract legal body.</p>
-        </li>
-        <li class="ledger-row" data-category="physical">
-          <span class="ledger-idx">03</span>
-          <div class="ledger-pair">
-            <span class="word-old">flour</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">regulation</span>
-            <span class="ledger-cat">Physical</span>
-          </div>
-          <p class="ledger-gloss">A kitchen staple recedes behind the rules governing it.</p>
-        </li>
-        <li class="ledger-row" data-category="social">
-          <span class="ledger-idx">04</span>
-          <div class="ledger-pair">
-            <span class="word-old">mercy</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">clinical</span>
-            <span class="ledger-cat">Social</span>
-          </div>
-          <p class="ledger-gloss">Moral forbearance replaced by detached diagnosis.</p>
-        </li>
-        <li class="ledger-row" data-category="social">
-          <span class="ledger-idx">05</span>
-          <div class="ledger-pair">
-            <span class="word-old">fellowship</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">identity</span>
-            <span class="ledger-cat">Social</span>
-          </div>
-          <p class="ledger-gloss">Shared belonging narrows into self-definition.</p>
-        </li>
-        <li class="ledger-row" data-category="social">
-          <span class="ledger-idx">06</span>
-          <div class="ledger-pair">
-            <span class="word-old">salesman</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">analysis</span>
-            <span class="ledger-cat">Social</span>
-          </div>
-          <p class="ledger-gloss">The person at the door gives way to the method on the screen.</p>
-        </li>
-        <li class="ledger-row" data-category="systems">
-          <span class="ledger-idx">07</span>
-          <div class="ledger-pair">
-            <span class="word-old">moonlight</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">perspective</span>
-            <span class="ledger-cat">Systems</span>
-          </div>
-          <p class="ledger-gloss">Observed weather yields to a point of view.</p>
-        </li>
-        <li class="ledger-row" data-category="systems">
-          <span class="ledger-idx">08</span>
-          <div class="ledger-pair">
-            <span class="word-old">patience</span>
-            <span class="word-arrow" aria-hidden="true">&rarr;</span>
-            <span class="word-new">despite</span>
-            <span class="ledger-cat">Systems</span>
-          </div>
-          <p class="ledger-gloss">A practiced virtue turns into a hinge for friction.</p>
-        </li>
-      </ol>
-    </section>
+    <p class="folio__brief">
+      Two core English vocabulary lists, seventy years apart. Words you can hold—goat, clay, flour, mercy—quietly fell away as mortgage, clinical, and despite moved in.
+    </p>
 
-    <section class="thesis" aria-label="Editorial thesis">
-      <span class="thesis__label">Note</span>
-      <p class="thesis__text">
-        Seventy years separate two lists of the words a newcomer needs to live in English. In 1953, the essentials were tactile and neighborly: <em>goat</em>, <em>clay</em>, <em>flour</em>, <em>mercy</em>, <em>fellowship</em>. By 2023, the lexicon had quietly traded the kitchen table for the waiting room and the balance sheet&mdash;making room for <em>mortgage</em>, <em>clinical</em>, <em>regulation</em>, and <em>despite</em>. A language learner does not just memorize vocabulary; they inherit the world the dictionary expects them to survive. What falls off the list is what we no longer trust ourselves to touch.
-      </p>
+    <div class="folio__action">
       <a
-        class="original-link"
+        class="folio__cta"
         href="https://pudding.cool/2026/07/essential-words"
         target="_blank"
         rel="noopener noreferrer"
-      >Read the original at The Pudding &nearr;</a>
-    </section>
+      >
+        Read the original &nearr;
+      </a>
+      <span class="folio__time">12 min</span>
+    </div>
   </main>
 
-  <nav class="nav-rail" aria-label="Edition navigation">
-    <div class="nav-rail__inner">
-      <span class="nav-rail__item nav-rail__prev nav-rail__item--disabled" id="nav-prev" aria-disabled="true">&larr; Previous</span>
-      <a class="nav-rail__archive" href="../archive.html">Archive</a>
-      <span class="nav-rail__item nav-rail__next nav-rail__item--disabled" id="nav-next" aria-disabled="true">Next &rarr;</span>
+  <footer class="rail">
+    <div class="rail__inner">
+      <span class="rail__muted">&larr; Prev</span>
+      <a class="rail__link" href="../archive.html">Archive</a>
+      <span class="rail__muted">Next &rarr;</span>
     </div>
-  </nav>
-
-  <script>
-    (function () {
-      const buttons = document.querySelectorAll(".filter-btn");
-      const rows = document.querySelectorAll(".ledger-row");
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-filter");
-          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          rows.forEach((row) => {
-            const cat = row.getAttribute("data-category");
-            row.hidden = target !== "all" && cat !== target;
-          });
-        });
-      });
-
-      const currentDate = document.querySelector("main[data-edition-date]")?.getAttribute("data-edition-date");
-      if (!currentDate) return;
-
-      fetch("../editions.json")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((editions) => {
-          if (!Array.isArray(editions)) return;
-          const sorted = editions.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
-          const idx = sorted.findIndex((e) => e.date === currentDate);
-          if (idx === -1) return;
-
-          const prevSlot = document.getElementById("nav-prev");
-          const nextSlot = document.getElementById("nav-next");
-
-          if (idx > 0 && prevSlot) {
-            const a = document.createElement("a");
-            a.className = "nav-rail__item nav-rail__prev";
-            a.href = "../" + String(sorted[idx - 1].file).replace(/^\.\//, "");
-            a.textContent = "\u2190 Previous";
-            prevSlot.replaceWith(a);
-          }
-
-          if (idx < sorted.length - 1 && nextSlot) {
-            const a = document.createElement("a");
-            a.className = "nav-rail__item nav-rail__next";
-            a.href = "../" + String(sorted[idx + 1].file).replace(/^\.\//, "");
-            a.textContent = "Next \u2192";
-            nextSlot.replaceWith(a);
-          }
-        })
-        .catch(() => {});
-    })();
-  </script>
+  </footer>
 </body>
 </html>
