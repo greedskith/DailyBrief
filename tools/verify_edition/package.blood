@@ -1,0 +1,5 @@
+Package {
+    name: "verify_edition"
+    version: "0.1.0"
+    entry: "verify_edition.main"
+}

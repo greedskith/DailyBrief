@@ -1,0 +1,225 @@
+@derive(std.Json)
+pub struct Edition {
+  pub number: str,
+  pub date: str,
+  pub archetype: str,
+  pub title: str,
+  pub creator: str,
+  pub publisher: str,
+  pub year: u64,
+  pub url: str,
+  pub format: str,
+  pub timeEstimate: str,
+  pub summary: str,
+  pub file: str,
+}
+
+priv fn strip_prefix_once(s: str, prefix: str) -> str {
+  if (s.starts_with(prefix)) {
+    return s[prefix.len()..s.len()]
+  }
+  s.clone()
+}
+
+priv fn strip_trailing_slash(s: str) -> str {
+  let end = s.len()
+  while (end > 0 && s.byte(end - 1) == '/') {
+    end -= 1
+  }
+  s[0..end]
+}
+
+pub fn extract_host(raw_url: str) -> str {
+  let lower = std.text.ascii_lower_str(raw_url.trim())
+  let start: u64 = if (lower.starts_with("https://")) {
+    8
+  } else if (lower.starts_with("http://")) {
+    7
+  } else {
+    0
+  }
+  let after_scheme = lower[start..lower.len()]
+  let end_slash = after_scheme.find("/") ?? after_scheme.len()
+  let end_q = after_scheme.find("?") ?? after_scheme.len()
+  let end_h = after_scheme.find("#") ?? after_scheme.len()
+  let end = std.num.min(end_slash, std.num.min(end_q, end_h))
+  let host = after_scheme[0..end]
+  strip_prefix_once(host, "www.").clone()
+}
+
+pub fn normalize_url(raw_url: str) -> str {
+  let lower = std.text.ascii_lower_str(raw_url.trim())
+  let q_idx = lower.find("?") ?? lower.len()
+  let without_q = lower[0..q_idx]
+  let h_idx = without_q.find("#") ?? without_q.len()
+  let without_h = without_q[0..h_idx]
+  let clean = strip_trailing_slash(without_h)
+  if (clean.starts_with("https://www.")) {
+    let rest = clean[12..clean.len()]
+    return "https://$rest"
+  }
+  clean.clone()
+}
+
+pub fn is_excluded_domain(host: str) -> bool {
+  let excluded = [
+    "bloomberg.com",
+    "reuters.com",
+    "foam.org",
+    "emergencemagazine.org",
+  ]
+  for domain in excluded {
+    if (host == domain || host.ends_with(".$domain")) {
+      return true
+    }
+  }
+  false
+}
+
+pub fn contains_excluded_phrase(title: str, url: str, summary: str) -> bool {
+  let combined = std.text.ascii_lower_str("$title $url $summary")
+  combined.contains("dicing an onion")
+}
+
+priv fn join_path(root: str, rel: str) -> str {
+  let clean_rel = strip_prefix_once(rel.trim(), "./")
+  if (root.is_empty() || root == ".") {
+    return clean_rel.clone()
+  }
+  let clean_root = strip_trailing_slash(root)
+  "$clean_root/$clean_rel"
+}
+
+pub fn validate_json(root: str, json_text: str) -> Result<u64, str> needs { std.sys.Fs } {
+  let editions = std.json.decode<Vec<Edition>>(json_text) catch {
+    err => return .Err("Invalid JSON in editions.json: ${std.text.show(err)}")
+  }
+  if (editions.is_empty()) {
+    return .Err("editions.json must be a non-empty JSON array.")
+  }
+
+  let seen_dates: Set<str> = Set.new()
+  let seen_urls: Set<str> = Set.new()
+  let seen_titles: Set<str> = Set.new()
+
+  for i in 0..editions.len() {
+    let idx = i + 1
+    let item = editions[i]
+
+    if (item.number.trim().is_empty()) { return .Err("Entry #$idx field 'number' must be non-empty.") }
+    if (item.date.trim().is_empty()) { return .Err("Entry #$idx field 'date' must be non-empty.") }
+    if (item.archetype.trim().is_empty()) { return .Err("Entry #$idx field 'archetype' must be non-empty.") }
+    if (item.title.trim().is_empty()) { return .Err("Entry #$idx field 'title' must be non-empty.") }
+    if (item.creator.trim().is_empty()) { return .Err("Entry #$idx field 'creator' must be non-empty.") }
+    if (item.publisher.trim().is_empty()) { return .Err("Entry #$idx field 'publisher' must be non-empty.") }
+    if (item.year == 0) { return .Err("Entry #$idx field 'year' must be positive.") }
+    if (item.url.trim().is_empty()) { return .Err("Entry #$idx field 'url' must be non-empty.") }
+    if (item.format.trim().is_empty()) { return .Err("Entry #$idx field 'format' must be non-empty.") }
+    if (item.timeEstimate.trim().is_empty()) { return .Err("Entry #$idx field 'timeEstimate' must be non-empty.") }
+    if (item.summary.trim().is_empty()) { return .Err("Entry #$idx field 'summary' must be non-empty.") }
+    if (item.file.trim().is_empty()) { return .Err("Entry #$idx field 'file' must be non-empty.") }
+
+    let date = item.date.trim()
+    if (seen_dates.contains(date)) {
+      return .Err("Duplicate date '$date' in entry #$idx.")
+    }
+    seen_dates.insert(move date)
+
+    let title_key = std.text.ascii_lower_str(item.title.trim())
+    if (seen_titles.contains(title_key)) {
+      return .Err("Duplicate title '${item.title}' in entry #$idx.")
+    }
+    seen_titles.insert(move title_key)
+
+    let url = item.url.trim()
+    if (!url.starts_with("https://")) {
+      return .Err("Entry #$idx url must start with 'https://': $url")
+    }
+
+    let norm_url = normalize_url(url)
+    if (seen_urls.contains(norm_url)) {
+      return .Err("Duplicate normalized url '$norm_url' in entry #$idx.")
+    }
+    seen_urls.insert(move norm_url)
+
+    let host = extract_host(url)
+    if (is_excluded_domain(host)) {
+      return .Err("Entry #$idx uses excluded domain '$host': $url")
+    }
+
+    if (contains_excluded_phrase(item.title, url, item.summary)) {
+      return .Err("Entry #$idx contains excluded phrase 'dicing an onion'.")
+    }
+
+    let target = join_path(root, item.file)
+    let file_ok = std.sys.Fs.exists(target) ?? false
+    if (!file_ok) {
+      return .Err("Entry #$idx referenced file does not exist on disk: ${item.file}")
+    }
+  }
+
+  .Ok(editions.len())
+}
+
+pub fn main() -> u8 {
+  provide { std.sys.Host } {
+    let args = std.os.args()
+    let root = if (args.len() > 0) { args[0] } else { "." }
+    let editions_path = join_path(root, "editions.json")
+
+    let text = std.sys.Fs.read_text(editions_path) catch {
+      _ => {
+        std.sys.Stdio.eprintln("ERROR: Failed to read $editions_path")
+        return 1
+      }
+    }
+
+    match validate_json(root, text) {
+      .Ok(count) => {
+        std.sys.Stdio.write_out("OK (blood): validated $count edition(s) in editions.json.\n") catch { _ => () }
+        return 0
+      }
+      .Err(msg) => {
+        std.sys.Stdio.eprintln("ERROR: $msg")
+        return 1
+      }
+    }
+  }
+}
+
+test "accepts valid edition using in-memory filesystem" {
+  provide { std.sys.MemFs } {
+    std.sys.Fs.make_dir_all("editions") catch { _ => () }
+    std.sys.write_text("editions/2026-12-30-test.html", "<html></html>") catch { _ => () }
+    let sample = """
+      [{"number":"001","date":"2026-12-30","archetype":"specimen-ledger","title":"From Goat to Despite","creator":"Jasmine Nackash","publisher":"The Pudding","year":2026,"url":"https://pudding.cool/2026/07/essential-words","format":"Visual Essay","timeEstimate":"12 min","summary":"Two core English lists seventy years apart.","file":"./editions/2026-12-30-test.html"}]
+      """
+    assert validate_json(".", sample) == .Ok(1)
+  }
+}
+
+test "rejects excluded domain" {
+  provide { std.sys.MemFs } {
+    std.sys.write_text("editions/a.html", "<html></html>") catch { _ => () }
+    let sample = """
+      [{"number":"001","date":"2026-12-30","archetype":"specimen-ledger","title":"Story","creator":"A","publisher":"B","year":2026,"url":"https://www.bloomberg.com/graphics/test","format":"Data Graphic","timeEstimate":"8 min","summary":"Summary.","file":"./editions/a.html"}]
+      """
+    assert validate_json(".", sample).is_err()
+  }
+}
+
+test "rejects excluded onion phrase" {
+  provide { std.sys.MemFs } {
+    std.sys.write_text("editions/a.html", "<html></html>") catch { _ => () }
+    let sample = """
+      [{"number":"001","date":"2026-12-30","archetype":"specimen-ledger","title":"Dicing an Onion, the Mathematically Optimal Way","creator":"A","publisher":"The Pudding","year":2026,"url":"https://pudding.cool/2025/01/onion","format":"Visual Essay","timeEstimate":"8 min","summary":"Summary.","file":"./editions/a.html"}]
+      """
+    assert validate_json(".", sample).is_err()
+  }
+}
+
+test "extract_host strips www and path" {
+  assert extract_host("https://www.emergencemagazine.org/essay/test") == "emergencemagazine.org"
+  assert is_excluded_domain("emergencemagazine.org")
+  assert !is_excluded_domain("pudding.cool")
+}
