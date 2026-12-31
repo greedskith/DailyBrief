@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Still / Folio" />
+  <title>No. 002 — To See a Forest · Still / Folio</title>
+  <meta name="description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Still / Folio" />
+  <meta property="og:title" content="No. 002 — To See a Forest" />
+  <meta property="og:description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
+  <meta property="og:url" content="https://greedskith.github.io/DailyBrief/" />
+  <meta property="og:image" content="https://greedskith.github.io/DailyBrief/assets/og-002.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="No. 002 — To See a Forest" />
+  <meta name="twitter:description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
+  <meta name="twitter:image" content="https://greedskith.github.io/DailyBrief/assets/og-002.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #000000;
+      --graphite: #5e5c56;
+      --hairline: #d8d6d0;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+      padding: env(safe-area-inset-top) 20px 0;
+    }
+
+    .topbar__inner {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar__link {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .topbar__link:hover { opacity: 0.55; }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .folio {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .folio__meta {
+      margin: 0 0 16px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--graphite);
+    }
+
+    .folio__title {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(38px, 10vw, 64px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .folio__byline {
+      margin: 0 0 32px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      color: var(--graphite);
+    }
+
+    /* One quiet field diagram centerpiece — zero table, zero clutter */
+    .field-plate {
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      padding: 22px 0;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .field-plate__col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-plate__col--right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .field-plate__label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-bottom: 6px;
+    }
+
+    .field-plate__value {
+      font-family: var(--serif);
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .field-plate__unit {
+      font-size: 0.7em;
+      letter-spacing: normal;
+      color: var(--graphite);
+    }
+
+    .field-plate__sub {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-top: 4px;
+    }
+
+    .field-plate__divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .folio__brief {
+      margin: 0 0 32px;
+      font-family: var(--serif);
+      font-size: clamp(18.5px, 4.5vw, 21px);
+      line-height: 1.56;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .folio__action {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .folio__cta {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--ink);
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .folio__cta:hover { opacity: 0.55; }
+
+    .folio__time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--graphite);
+    }
+
+    .rail {
+      border-top: 1px solid var(--hairline);
+      padding: 0 20px env(safe-area-inset-bottom);
+      background: var(--paper);
+    }
+
+    .rail__inner {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .rail__muted { color: #a7a49d; }
+    .rail__link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+    }
+
+    @media (min-width: 820px) {
+      .topbar, .rail { padding-left: 44px; padding-right: 44px; }
+      .folio { padding: 56px 24px 64px; }
+    }
+
+    @media print {
+      .topbar, .rail { display: none; }
+      .folio { padding: 0; max-width: 100%; }
+      .folio__cta::after {
+        content: " (" attr(href) ")";
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__link" href="../archive.html">Archive</a>
+      <a class="wordmark" href="../index.html">Still / Folio</a>
+    </div>
+  </header>
+
+  <main class="folio">
+    <p class="folio__meta">No. 002 &middot; Dec 31, 2026</p>
+    <h1 class="folio__title">To See a Forest</h1>
+    <p class="folio__byline">Edo Danilyan &mdash; Independent, 2026</p>
+
+    <div class="field-plate" aria-label="Field encounter distribution: 10,461 sightings across 3,120 taxa">
+      <div class="field-plate__col">
+        <span class="field-plate__label">Total Sightings</span>
+        <span class="field-plate__value">10,461</span>
+        <span class="field-plate__sub">92 observers</span>
+      </div>
+      <div class="field-plate__divider" aria-hidden="true">
+        <svg width="24" height="48" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="0" x2="12" y2="48" stroke="#d8d6d0" stroke-width="1" />
+          <circle cx="12" cy="24" r="2.5" fill="#000000" />
+        </svg>
+      </div>
+      <div class="field-plate__col field-plate__col--right">
+        <span class="field-plate__label">Solitary Taxa</span>
+        <span class="field-plate__value">69<span class="field-plate__unit">%</span></span>
+        <span class="field-plate__sub">seen only once</span>
+      </div>
+    </div>
+
+    <p class="folio__brief">
+      Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. Most species were cataloged only once—not because the forest is empty, but because human attention rarely returns to the same shadow twice.
+    </p>
+
+    <div class="folio__action">
+      <a
+        class="folio__cta"
+        href="https://danilyanedo7.github.io/kampar-peninsula-inaturalist/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Read the original &nearr;
+      </a>
+      <span class="folio__time">10 min</span>
+    </div>
+  </main>
+
+  <footer class="rail">
+    <div class="rail__inner">
+      <a class="rail__link" href="./2026-12-30-from-goat-to-despite.html">&larr; Prev</a>
+      <a class="rail__link" href="../archive.html">Archive</a>
+      <span class="rail__muted">Next &rarr;</span>
+    </div>
+  </footer>
+</body>
+</html>

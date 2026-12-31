@@ -7,20 +7,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Still / Folio" />
-  <title>No. 001 — From Goat to Despite · Still / Folio</title>
-  <meta name="description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
+  <title>No. 002 — To See a Forest · Still / Folio</title>
+  <meta name="description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Still / Folio" />
-  <meta property="og:title" content="No. 001 — From Goat to Despite" />
-  <meta property="og:description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
+  <meta property="og:title" content="No. 002 — To See a Forest" />
+  <meta property="og:description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
   <meta property="og:url" content="https://greedskith.github.io/DailyBrief/" />
-  <meta property="og:image" content="https://greedskith.github.io/DailyBrief/assets/og-001.png" />
+  <meta property="og:image" content="https://greedskith.github.io/DailyBrief/assets/og-002.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="No. 001 — From Goat to Despite" />
-  <meta name="twitter:description" content="Two core English vocabulary lists, seventy years apart. Words you can hold quietly fell away as systems words moved in." />
-  <meta name="twitter:image" content="https://greedskith.github.io/DailyBrief/assets/og-001.png" />
+  <meta name="twitter:title" content="No. 002 — To See a Forest" />
+  <meta name="twitter:description" content="Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. More than a map of biodiversity, it reveals where human attention begins and ends." />
+  <meta name="twitter:image" content="https://greedskith.github.io/DailyBrief/assets/og-002.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
@@ -104,14 +104,14 @@
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: 36px 22px 40px;
+      padding: 32px 22px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     .folio__meta {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-family: var(--mono);
       font-size: 10.5px;
       letter-spacing: 0.14em;
@@ -120,7 +120,7 @@
     }
 
     .folio__title {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-family: var(--serif);
       font-size: clamp(38px, 10vw, 64px);
       font-weight: 400;
@@ -129,61 +129,75 @@
     }
 
     .folio__byline {
-      margin: 0 0 38px;
+      margin: 0 0 32px;
       font-family: var(--sans);
       font-size: 13px;
       letter-spacing: 0.01em;
       color: var(--graphite);
     }
 
-    /* One calm typographic specimen — zero table */
-    .specimen {
+    /* One quiet field diagram centerpiece — zero table, zero clutter */
+    .field-plate {
       border-top: 1px solid var(--ink);
       border-bottom: 1px solid var(--hairline);
-      padding: 26px 0;
-      margin-bottom: 34px;
+      padding: 22px 0;
+      margin-bottom: 30px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      align-items: baseline;
-      gap: 12px;
+      align-items: center;
+      gap: 16px;
     }
 
-    .specimen__year {
-      display: block;
-      font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--graphite);
-      margin-bottom: 8px;
+    .field-plate__col {
+      display: flex;
+      flex-direction: column;
     }
 
-    .specimen__word {
-      display: block;
-      font-family: var(--serif);
-      font-size: clamp(26px, 6.8vw, 38px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .specimen__word--old {
-      font-style: italic;
-      color: var(--graphite);
-    }
-
-    .specimen__arrow {
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--graphite);
-      align-self: end;
-      padding-bottom: 6px;
-    }
-
-    .specimen__right {
+    .field-plate__col--right {
+      align-items: flex-end;
       text-align: right;
     }
 
+    .field-plate__label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-bottom: 6px;
+    }
+
+    .field-plate__value {
+      font-family: var(--serif);
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .field-plate__unit {
+      font-size: 0.7em;
+      letter-spacing: normal;
+      color: var(--graphite);
+    }
+
+    .field-plate__sub {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-top: 4px;
+    }
+
+    .field-plate__divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .folio__brief {
-      margin: 0 0 34px;
+      margin: 0 0 32px;
       font-family: var(--serif);
       font-size: clamp(18.5px, 4.5vw, 21px);
       line-height: 1.56;
@@ -249,7 +263,7 @@
 
     @media (min-width: 820px) {
       .topbar, .rail { padding-left: 44px; padding-right: 44px; }
-      .folio { padding: 64px 24px 72px; }
+      .folio { padding: 56px 24px 64px; }
     }
 
     @media print {
@@ -274,42 +288,49 @@
   </header>
 
   <main class="folio">
-    <p class="folio__meta">No. 001 &middot; Dec 30, 2026</p>
-    <h1 class="folio__title">From Goat to Despite</h1>
-    <p class="folio__byline">Jasmine Nackash &mdash; The Pudding, 2026</p>
+    <p class="folio__meta">No. 002 &middot; Dec 31, 2026</p>
+    <h1 class="folio__title">To See a Forest</h1>
+    <p class="folio__byline">Edo Danilyan &mdash; Independent, 2026</p>
 
-    <div class="specimen" aria-label="1953 to 2023 vocabulary shift">
-      <div>
-        <span class="specimen__year">1953</span>
-        <span class="specimen__word specimen__word--old">goat</span>
+    <div class="field-plate" aria-label="Field encounter distribution: 10,461 sightings across 3,120 taxa">
+      <div class="field-plate__col">
+        <span class="field-plate__label">Total Sightings</span>
+        <span class="field-plate__value">10,461</span>
+        <span class="field-plate__sub">92 observers</span>
       </div>
-      <span class="specimen__arrow" aria-hidden="true">&rarr;</span>
-      <div class="specimen__right">
-        <span class="specimen__year">2023</span>
-        <span class="specimen__word">despite</span>
+      <div class="field-plate__divider" aria-hidden="true">
+        <svg width="24" height="48" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="0" x2="12" y2="48" stroke="#d8d6d0" stroke-width="1" />
+          <circle cx="12" cy="24" r="2.5" fill="#000000" />
+        </svg>
+      </div>
+      <div class="field-plate__col field-plate__col--right">
+        <span class="field-plate__label">Solitary Taxa</span>
+        <span class="field-plate__value">69<span class="field-plate__unit">%</span></span>
+        <span class="field-plate__sub">seen only once</span>
       </div>
     </div>
 
     <p class="folio__brief">
-      Two core English vocabulary lists, seventy years apart. Words you can hold—goat, clay, flour, mercy—quietly fell away as mortgage, clinical, and despite moved in.
+      Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. Most species were cataloged only once—not because the forest is empty, but because human attention rarely returns to the same shadow twice.
     </p>
 
     <div class="folio__action">
       <a
         class="folio__cta"
-        href="https://pudding.cool/2026/07/essential-words"
+        href="https://danilyanedo7.github.io/kampar-peninsula-inaturalist/"
         target="_blank"
         rel="noopener noreferrer"
       >
         Read the original &nearr;
       </a>
-      <span class="folio__time">12 min</span>
+      <span class="folio__time">10 min</span>
     </div>
   </main>
 
   <footer class="rail">
     <div class="rail__inner">
-      <span class="rail__muted">&larr; Prev</span>
+      <a class="rail__link" href="./editions/2026-12-30-from-goat-to-despite.html">&larr; Prev</a>
       <a class="rail__link" href="./archive.html">Archive</a>
       <span class="rail__muted">Next &rarr;</span>
     </div>

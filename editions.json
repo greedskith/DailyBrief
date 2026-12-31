@@ -1,5 +1,20 @@
 [
   {
+    "number": "002",
+    "date": "2026-12-31",
+    "archetype": "field-diagram",
+    "accent": "#222b23",
+    "title": "To See a Forest",
+    "creator": "Edo Danilyan",
+    "publisher": "Independent",
+    "year": 2026,
+    "url": "https://danilyanedo7.github.io/kampar-peninsula-inaturalist/",
+    "format": "Visual Essay",
+    "timeEstimate": "10 min",
+    "summary": "Ten thousand wildlife records across a Sumatran peat swamp reflect the footsteps of ninety-two people. Most species were cataloged only once—not because the forest is empty, but because human attention rarely returns to the same shadow twice.",
+    "file": "./editions/2026-12-31-to-see-a-forest.html"
+  },
+  {
     "number": "001",
     "date": "2026-12-30",
     "archetype": "specimen-ledger",
