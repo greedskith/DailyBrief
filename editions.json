@@ -1,5 +1,20 @@
 [
   {
+    "number": "003",
+    "date": "2027-01-01",
+    "archetype": "darkroom-monograph",
+    "accent": "#111111",
+    "title": "Minutes of Totality",
+    "creator": "Giulia Rinaldo",
+    "publisher": "Independent",
+    "year": 2026,
+    "url": "https://giulia-rinaldo.github.io/eclipse/",
+    "format": "Visual Essay",
+    "timeEstimate": "12 min",
+    "summary": "Across five millennia, the Moon crosses the Sun thousands of times, but totality remains a cosmic razor's edge. Eighty-three percent of the world's towns will never witness the light vanish. We cross oceans for mere minutes inside the shadow.",
+    "file": "./editions/2027-01-01-minutes-of-totality.html"
+  },
+  {
     "number": "002",
     "date": "2026-12-31",
     "archetype": "field-diagram",
